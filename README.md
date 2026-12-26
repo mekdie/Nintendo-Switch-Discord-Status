@@ -38,9 +38,19 @@ Kill two birds with one stone! One to learn, one to use it, why not?
 
 ## Missing a game?
 
-This will be updated using a game list db instead that shows all possible games and picture. Stay tuned and to be updated!
+The game picker supplements the built-in list with the compact `games-catalogue.json`, generated from the US English Nintendo Switch catalogue in `archive/games-db-uncompressed.json` from [blawar/titledb](https://github.com/blawar/titledb). The app reads only this compact file at launch; the archived source and generator are excluded from packaged builds.
 
-todo
+To regenerate the compact catalogue after updating the source database, run:
+
+```sh
+npm run compact-catalogue
+```
+
+Entries include only game names and available Nintendo eShop icon URLs; titles without artwork are still listed.
+
+Discord Rich Presence only displays artwork registered with the project's Discord application. Games without a matching registered asset will display the generic Switch image, even though their eShop artwork appears in the picker.
+
+TODO: Instead of using the original application ID, update it to use my custom app instead to add more game easily.
 
 ## Prerequisites
 

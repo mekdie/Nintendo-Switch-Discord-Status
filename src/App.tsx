@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Select, { type StylesConfig } from "react-select";
 import About from "./About";
 
@@ -10,9 +10,12 @@ interface Game {
 interface GameOption {
   value: string;
   label: string;
+  imageUrl?: string;
+  isCatalogue?: boolean;
 }
 
 const gameData = window.require("../games.json");
+const { ipcRenderer } = window.require("electron");
 const homeGame = gameData.find((game) => game.name === "Home");
 const customGame = gameData.find((game) => game.name === "Custom");
 
@@ -28,10 +31,13 @@ const games: Game[] = [
   ...gameData.filter((game) => game.name !== "Home" && game.name !== "Custom"),
 ];
 
-const gameOptions: GameOption[] = games.map(({ name }) => ({
+const curatedGameOptions: GameOption[] = games.map(({ name }) => ({
   value: name,
   label: name,
 }));
+const curatedNames = new Set(
+  curatedGameOptions.map(({ label }) => label.replace(/[™®©]/g, "").trim().toLocaleLowerCase()),
+);
 
 const gameSelectStyles: StylesConfig<GameOption, false> = {
   container: (base) => ({ ...base, width: "20rem", maxWidth: "100%" }),
@@ -53,13 +59,48 @@ const gameSelectStyles: StylesConfig<GameOption, false> = {
 };
 
 export default function App() {
-  const { ipcRenderer } = window.require("electron");
   const version = window.require("../package.json").version;
   const [selectedGame, setSelectedGame] = useState(homeGameName);
   const [statusMessage, setStatusMessage] = useState("");
   const [customGameName, setCustomGameName] = useState("");
   const [clicks, setClicks] = useState(0);
   const [showAbout, setShowAbout] = useState(false);
+  const [catalogueGames, setCatalogueGames] = useState<CatalogueGame[]>([]);
+  const [catalogueMessage, setCatalogueMessage] = useState("Loading game catalogue...");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    ipcRenderer.invoke("game-catalogue").then((result) => {
+      if (cancelled) return;
+      setCatalogueGames(result.games);
+      setCatalogueMessage(
+        result.error
+          ?? `Game catalogue loaded (${result.games.length.toLocaleString()} games).`,
+      );
+    }).catch((error: unknown) => {
+      console.error("Could not load local game catalogue:", error);
+      if (!cancelled) {
+        setCatalogueMessage("Game catalogue unavailable; showing the built-in game list.");
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ipcRenderer]);
+
+  const gameOptions = useMemo<GameOption[]>(() => [
+      ...curatedGameOptions,
+      ...catalogueGames
+        .filter(({ name }) => !curatedNames.has(name.replace(/[™®©]/g, "").trim().toLocaleLowerCase()))
+        .map(({ name, imageUrl }) => ({
+          value: name,
+          label: name,
+          imageUrl,
+          isCatalogue: true,
+        })),
+    ], [catalogueGames]);
 
   function submitGame(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -102,6 +143,26 @@ export default function App() {
               inputId="game"
               options={gameOptions}
               value={gameOptions.find((game) => game.value === selectedGame)}
+              filterOption={(option, inputValue) => {
+                const query = inputValue.trim().toLocaleLowerCase();
+                if (option.data.isCatalogue && query.length < 2) return false;
+                return option.label.toLocaleLowerCase().includes(query);
+              }}
+              formatOptionLabel={(option) => (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  {option.imageUrl && (
+                    <img
+                      src={option.imageUrl}
+                      alt=""
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      style={{ objectFit: "contain", borderRadius: 4 }}
+                    />
+                  )}
+                  {option.label}
+                </span>
+              )}
               onChange={(selection) => {
                 if (selection) setSelectedGame(selection.value);
               }}
@@ -109,6 +170,7 @@ export default function App() {
               styles={gameSelectStyles}
             />
           </div>
+          <p role="status">{catalogueMessage}</p>
           {selectedGame === "Custom" && (
             <input
               className="input is-danger customName"

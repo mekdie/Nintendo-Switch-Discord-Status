@@ -11,9 +11,10 @@
     "build-mac": "npm run renderer-build && npm run electron-build-mac",
     "build-win": "npm run renderer-build && npm run electron-build-win",
     "build-linux": "npm run renderer-build && npm run electron-build-linux",
-    "electron-build-mac": "electron-packager . --platform=darwin --overwrite --out=build --icon=./icon.icns",
-    "electron-build-win": "electron-packager . --platform=win32 --overwrite --out=build --icon=./icon.ico",
-    "electron-build-linux": "electron-packager . --platform=linux --overwrite --out=build --icon=./icon.png",
+    "electron-build-mac": "electron-packager . --platform=darwin --overwrite --out=build --icon=./icon.icns --ignore=archive",
+    "electron-build-win": "electron-packager . --platform=win32 --overwrite --out=build --icon=./icon.ico --ignore=archive",
+    "electron-build-linux": "electron-packager . --platform=linux --overwrite --out=build --icon=./icon.png --ignore=archive",
+    "compact-catalogue": "node archive/build-game-catalogue.js",
     "renderer-build": "tsc --noEmit && rollup -c",
     "renderer-dev": "tsc --noEmit && rollup -c -w",
     "build": "npm run renderer-build && electron-builder build --mac --win --linux --publish never",
@@ -58,6 +59,12 @@
     "url": "https://github.com/mekdie/Nintendo-Switch-Discord-Status/issues"
   },
   "homepage": "https://github.com/mekdie/Nintendo-Switch-Discord-Status#readme",
+  "build": {
+    "files": [
+      "**/*",
+      "!archive/**/*"
+    ]
+  },
   "overrides": {
     "node-gyp": {
       "tar": "8.2.1"

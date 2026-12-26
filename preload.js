@@ -7,6 +7,12 @@ const electron = Object.freeze({
                 throw new Error(`Unsupported IPC channel: ${channel}`);
             }
             ipcRenderer.send(channel, ...args);
+        },
+        invoke(channel) {
+            if (channel !== "game-catalogue") {
+                throw new Error(`Unsupported IPC channel: ${channel}`);
+            }
+            return ipcRenderer.invoke(channel);
         }
     })
 });
