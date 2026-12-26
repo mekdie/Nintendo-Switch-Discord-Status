@@ -37,3 +37,108 @@ header {
   font-family: Roboto;
   font-style: italic;
 }
+
+.container {
+  max-width: 20em;
+  margin: auto;
+  color: #000;
+}
+
+.spacer {
+  margin-top: 20px;
+}
+
+.lilSpacer {
+  margin-top: 10px;
+}
+
+.bigSpacer {
+  margin-top: 25px;
+}
+
+.aboutButton {
+  color: gray;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.gameSelect {
+  --itemIsActiveBG: #e60012;
+  --itemHoverBG: #ff9fa7;
+  --borderFocusColor: #e60012;
+  --border: 1px solid #e60012;
+}
+
+.customName {
+  margin: 1rem auto;
+}
+
+.aboutModal {
+  position: fixed;
+  z-index: 100;
+  top: 50%;
+  left: 50%;
+  width: min(30rem, calc(100vw - 2rem));
+  transform: translate(-50%, -50%);
+  background-color: white;
+}
+
+.aboutModalCover {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 99;
+}
+
+.aboutHeader {
+  background-color: #e60012;
+  color: white;
+  padding: 0.5em;
+  font-family: Roboto;
+  font-style: italic;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.aboutHeader .left {
+  color: white;
+}
+
+.closeButton {
+  background-color: white;
+  color: #e60012;
+  width: 2rem;
+  height: 2rem;
+  font-size: x-large;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Roboto;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background-color: #e60012;
+  color: white;
+}
+
+.left {
+  text-align: left;
+}
+
+.aboutContainer {
+  max-width: 30em;
+  margin: 1rem;
+  color: #000;
+}
+
+.aboutContainer p + p {
+  margin-top: 0.75rem;
+}

@@ -1,70 +1,80 @@
 # Nintendo Switch Discord Status
 
-A moderately okay solution to display what you're playing on Nintendo Switch using Rich Presence on Discord. Thanks to [Da532](https://github.com/Da532), [Nora](https://github.com/UnicorNora), and [karei](https://github.com/kareigu) for making huge contributions to this project. ✌️
+An Electron desktop app that shows what you're playing on your Nintendo Switch or Nintendo Switch 2 as Discord Rich Presence.
+
+Built on the work of [Da532](https://github.com/Da532), [Nora](https://github.com/UnicorNora), [karei](https://github.com/kareigu), and the original [hobby-grade](https://github.com/hobby-grade) project.
 
 ## Introduction
 
-"Nintendo Switch Discord Status" is a somewhat competent fork of ['NS-RPC' (Nintendo Nintendo Switch Discord Status)](https://github.com/Da532/NS-RPC), an Electron app for Windows, Linux, and macOS that allows Switch users to display
-the game they're currently playing as their Discord status with Rich Presence.
+Nintendo Switch Discord Status is a cross-platform Electron app for Windows, Linux, and macOS. It lets you select a game and status for display in your Discord activity.
 
-## Project background
+## Features
 
-This project is based on [Nintendo-Switch-Discord-Status](https://github.com/hobby-grade/Nintendo-Switch-Discord-Status), originally created by [hobby-grade](https://github.com/hobby-grade) and its contributors. The original repository had not been updated for some time before it was archived.
+- Show your selected Nintendo Switch game in Discord.
+- Choose from a searchable list of games.
+- Set a custom status message.
+- Enter a custom game name.
+- Set a separate idle status.
 
-I maintain this fork as an unofficial continuation of that work: to keep the app working in my environment and to improve and extend it to suit my needs. One planned improvement is to migrate the UI from Svelte to React. The original project and its authors remain credited; see the [original repository's contributor history](https://github.com/hobby-grade/Nintendo-Switch-Discord-Status/graphs/contributors).
+## Latest update — 2026-12-26
 
-### Latest update — 2026-12-26 20:05:23 AEDT
-
-Refreshed the app's dependencies and Svelte 5 renderer, added a restricted Electron preload bridge, and fixed the game selector for `svelte-select` v6. Migrating the UI from Svelte to React remains a future plan.
+The renderer is now built with React and TypeScript. The Electron main process and restricted preload bridge remain in place, along with searchable game selection and the game, status, idle, and About controls.
 
 ![Nintendo Switch Discord Status Screenshot](https://i.imgur.com/khhKXvY.png)
 
-### With Nintendo Switch Discord Status you can...
+## Project background
 
-- Show off to non-Switch owners that you are a Nintendo Switch owner across all of Discord.
-- Select from a currently-limited-by-discord list of games to show off.
-- Set a custom status message to let everyone know exactly what you're doing in-game.
-- Experience my absolutely disgusting attempt at re-designing a user interface.
+This project continues [Nintendo-Switch-Discord-Status](https://github.com/hobby-grade/Nintendo-Switch-Discord-Status), originally created by [hobby-grade](https://github.com/hobby-grade) and its contributors. That repository was no longer maintained and has been archived.
 
-### Missing a game?
+I maintain this fork as an unofficial continuation, keeping the app functional and improving it for others. The original creators and contributors remain credited; see the [original repository's contributor history](https://github.com/hobby-grade/Nintendo-Switch-Discord-Status/graphs/contributors).
 
-Open an issue on this page and I'll add it as quickly as I can. Thanks to [karei](https://github.com/kareigu) for the ability to type in custom games that use the default 'Home' image.
+### Reason I started this
 
-### Problems:
+I started maintaining this fork so I could share my Nintendo Switch 2 activity on Discord, especially while playing _Hollow Knight: Silksong_ to show my statuses. In 2022, I previously used this app on a Windows PC to show _The Legend of Zelda: Breath of the Wild_ in my Discord status, but it stopped working on my Linux laptop, and the original project was no longer maintained.
 
-I have been noticing that new releases of the application seem to require a restart of the Discord application, I am not sure why this started happening, but if you notice that art assets aren't loading, try restarting both applications.
+I decided to maintain and improve the app myself so I could use it again, learn through open-source development, and make it available to others.
 
-As of right now, I do not know of a way to have more than 300 art assets stored by Discord in order to display artwork for all of the games that are available on the Nintendo Switch. I have not added 300 games to the list yet, but I will attempt to find a way around this limitation in the meantime. The temporary solution is to keep the list updated with the 300 most popular/recent games.
+Kill two birds with one stone! One to learn, one to use it, why not?
 
-Alternatively, the 300 game limit can be exceeded by using generic artwork for any game outside of the 300. The rich presence would then display the title and status of the game, just without the custom game artwork. I can foresee using the generic 'Home' artwork in this case.
+## Missing a game?
 
-If you'd like to leave any suggestions or ideas about this problem, please open an issue on this repo.
+This will be updated using a game list db instead that shows all possible games and picture. Stay tuned and to be updated!
 
-I am also attempting to correct the UI errors.
-
-I am planning to instead hardcode all the gamelist or picture is to use some kind of db instead.
+todo
 
 ## Prerequisites
 
-All you need is a high tolerance for bad UI and the [Discord App](https://discordapp.com) installed to the same machine.
+- [Discord](https://discordapp.com) installed and running on the same machine.
+- Node.js 22.12 or newer for building from source.
 
 ## Installation
 
-If you're looking for convenience, you'll find already built copies of Nintendo Switch Discord Status for
-Linux, macOS, and Windows [here](https://github.com/hobby-grade/Nintendo-Switch-Discord-Status/releases). You will need to install the Windows version of the application, and optionally the macOS version of the application. With both of these OSes you will encounter SmartScreen / Gatekeeper. You will need to allow the application through these obstacles to use it.
+Prebuilt releases for Linux, macOS, and Windows are available on [this fork's releases page](https://github.com/mekdie/Nintendo-Switch-Discord-Status/releases).
 
-## Building From source
+Windows may show Microsoft Defender SmartScreen, and macOS may show Gatekeeper; allow the application through the platform security prompt before running it.
 
-Building from source is also possible if you don't value your time.
+## Building from source
 
-Required packages: [Node.js](https://nodejs.org/).
+1. Install Node.js.
+2. Clone or download this repository.
+3. Open a terminal in the project directory.
+4. Install dependencies:
 
-1. Once Node.js is installed, git clone or download and extract the source files to your chosen directory.
-2. Open a terminal window in that directory.
-3. To install the application's required dependencies, use the command `npm install`.
-4. Start the app with `npm start`. It uses the project's shared Discord Application ID by default.
+   ```sh
+   npm install
+   ```
 
-To use a different Discord application, set its **Application ID** as `DISCORD_CLIENT_ID` before starting the app. This is a public identifier, not a client secret:
+5. Build the renderer and start the app:
+
+   ```sh
+   npm start
+   ```
+
+`npm start` uses the project's shared Discord application ID by default.
+
+### Custom Discord application ID
+
+To use a different Discord application, set its application ID with `DISCORD_CLIENT_ID`. This is a public identifier, not a client secret:
 
 ```sh
 # Linux and macOS
@@ -81,8 +91,12 @@ $env:DISCORD_CLIENT_ID="your-application-id"; npm start
 set DISCORD_CLIENT_ID=your-application-id && npm start
 ```
 
-The optional `DISCORD_CLIENT_ID` override also works with packaged builds. The app uses Discord's native IPC transport on Windows and macOS. On Linux, it searches the user runtime directory and its nested directories for Discord's IPC socket, covering common packaged installations such as Snap and Flatpak.
+The `DISCORD_CLIENT_ID` override also works with packaged builds. The app uses Discord's native IPC transport on Windows and macOS. On Linux, it searches the user runtime directory and nested directories for the Discord IPC socket, including common Snap and Flatpak layouts.
 
-## Need Help?
+## Troubleshooting
 
-Open an issue on this page and I'll get back to you as soon as possible!
+If artwork does not appear, restart both Discord and Nintendo Switch Discord Status. If the problem continues, update Discord and verify that the app has permission to run and connect to Discord.
+
+## Need help?
+
+Open an [issue in this repository](https://github.com/mekdie/Nintendo-Switch-Discord-Status/issues) and include your operating system, app version, and a description of the problem.

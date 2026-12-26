@@ -6,51 +6,58 @@
   "main": "index.js",
   "bin": "index.js",
   "scripts": {
-    "start": "npm run svelte-build && electron .",
+    "start": "npm run renderer-build && electron .",
     "electron": "electron .",
-    "build-mac": "npm run svelte-build && npm run electron-build-mac",
-    "build-win": "npm run svelte-build && npm run electron-build-win",
-    "build-linux": "npm run svelte-build && npm run electron-build-linux",
+    "build-mac": "npm run renderer-build && npm run electron-build-mac",
+    "build-win": "npm run renderer-build && npm run electron-build-win",
+    "build-linux": "npm run renderer-build && npm run electron-build-linux",
     "electron-build-mac": "electron-packager . --platform=darwin --overwrite --out=build --icon=./icon.icns",
     "electron-build-win": "electron-packager . --platform=win32 --overwrite --out=build --icon=./icon.ico",
     "electron-build-linux": "electron-packager . --platform=linux --overwrite --out=build --icon=./icon.png",
-    "svelte-build": "rollup -c",
-    "svelte-dev": "rollup -c -w",
-    "svelte-start": "sirv public",
-    "build": "electron-builder build --mac --win --linux --publish never",
-    "deploy": "electron-builder build --mac --win --linux --publish always"
+    "renderer-build": "tsc --noEmit && rollup -c",
+    "renderer-dev": "tsc --noEmit && rollup -c -w",
+    "build": "npm run renderer-build && electron-builder build --mac --win --linux --publish never",
+    "deploy": "npm run renderer-build && electron-builder build --mac --win --linux --publish always"
   },
-  "author": "hobby-grade",
+  "author": "Mekdie",
   "license": "MIT",
+  "contributors": [
+    "hobby-grade (original Nintendo Switch Discord Status creator)",
+    "Da532 (NS-RPC creator)",
+    "Nora",
+    "karei"
+  ],
   "engines": {
     "node": ">=22.12.0"
   },
   "dependencies": {
     "discord-rich-presence": "0.0.8",
-    "sirv-cli": "^2.0.0"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-select": "^5.10.2"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
+    "@rollup/plugin-typescript": "^12.1.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "electron": "^45.8.2",
     "electron-builder": "27.0.0-alpha.18",
     "rollup": "^2.80.0",
-    "rollup-plugin-css-only": "^3.1.0",
-    "rollup-plugin-livereload": "^2.0.0",
-    "rollup-plugin-svelte": "^7.2.2",
-    "svelte": "^5.63.0",
-    "svelte-select": "^6.0.0"
+    "typescript": "^5.9.3"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/hobby-grade/Nintendo-Switch-Discord-Status.git"
+    "url": "https://github.com/mekdie/Nintendo-Switch-Discord-Status.git"
   },
   "bugs": {
-    "url": "https://github.com/hobby-grade/Nintendo-Switch-Discord-Status/issues"
+    "url": "https://github.com/mekdie/Nintendo-Switch-Discord-Status/issues"
   },
-  "homepage": "https://github.com/hobby-grade/Nintendo-Switch-Discord-Status#readme",
+  "homepage": "https://github.com/mekdie/Nintendo-Switch-Discord-Status#readme",
   "overrides": {
     "node-gyp": {
       "tar": "8.2.1"

@@ -32,6 +32,9 @@ These changes predate the dependency and renderer maintenance below.
 
 ### Renderer and Electron startup
 
+- Replaced the Svelte renderer with React and TypeScript, preserving the game,
+  status, idle, and About flows and keeping the searchable game selector.
+- Updated renderer and packaging commands to type-check and build the React UI.
 - Migrated the Svelte entry point and components to Svelte 5 mounting and
   runes APIs.
 - Updated `svelte-select` v6 configuration so game names display and selection
@@ -44,13 +47,14 @@ These changes predate the dependency and renderer maintenance below.
 ### Documentation
 
 - Documented the original project's authorship and archived status, the purpose
-  of this continuation, and the planned Svelte-to-React UI migration.
+  of this continuation, and (at the time) the planned Svelte-to-React migration.
 - Added a timestamped summary of the current maintenance update to the README.
 
 ### Verification and notes
 
 - Verified clean `npm ci`, `npm audit`, `yarn audit`, the Svelte build, and
-  Linux packaging with both packagers.
+  Linux packaging with both packagers before the React migration.
 - A full Yarn install could not fetch the existing SSH Git dependency
   `discordjs/rpc` because host-key verification failed in the build environment.
-- Svelte Select and Rollup still emit non-fatal compiler/bundler warnings.
+- The former Svelte Select and Rollup build emitted non-fatal compiler/bundler
+  warnings.
