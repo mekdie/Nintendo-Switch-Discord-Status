@@ -43,7 +43,26 @@ Required packages: [Node.js](https://nodejs.org/).
 1. Once Node.js is installed, git clone or download and extract the source files to your chosen directory.
 2. Open a terminal window in that directory.
 3. To install the application's required dependencies, use the command `npm install`.
-4. Finally, to execute the application you simply need to enter into terminal `npm start`.
+4. Start the app with `npm start`. It uses the project's shared Discord Application ID by default.
+
+To use a different Discord application, set its **Application ID** as `DISCORD_CLIENT_ID` before starting the app. This is a public identifier, not a client secret:
+
+```sh
+# Linux and macOS
+DISCORD_CLIENT_ID=your-application-id npm start
+```
+
+```powershell
+# Windows PowerShell
+$env:DISCORD_CLIENT_ID="your-application-id"; npm start
+```
+
+```bat
+:: Windows Command Prompt
+set DISCORD_CLIENT_ID=your-application-id && npm start
+```
+
+The optional `DISCORD_CLIENT_ID` override also works with packaged builds. The app uses Discord's native IPC transport on Windows and macOS. On Linux, it searches the user runtime directory and its nested directories for Discord's IPC socket, covering common packaged installations such as Snap and Flatpak.
 
 ## Need Help?
 Open an issue on this page and I'll get back to you as soon as possible!

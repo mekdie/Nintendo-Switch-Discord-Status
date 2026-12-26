@@ -13,3 +13,4 @@ build.js
 .eslintrc.js
 .DS_STORE
 electron-builder.yml
+.github
