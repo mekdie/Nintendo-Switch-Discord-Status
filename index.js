@@ -65,6 +65,11 @@ rpc.on("error", error => {
 });
 const gameData = require("./games");
 
+ipcMain.on("renderer-require", (event, moduleName) => {
+    if (moduleName === "../games.json") event.returnValue = gameData;
+    else if (moduleName === "../package.json") event.returnValue = { version: app.getVersion() };
+});
+
 // For the love of god please let there be a better way of handling this
 if (require("./installer-events").handleSquirrelEvent(app)) throw false;
 
@@ -80,8 +85,9 @@ function createWindow () {
         icon: __dirname + "/icon.png",
         show: false,
         webPreferences: {
-            nodeIntegration: true,
-
+            nodeIntegration: false,
+            contextIsolation: true,
+            preload: path.join(__dirname, "preload.js"),
         },
     });
 

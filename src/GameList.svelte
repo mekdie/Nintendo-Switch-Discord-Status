@@ -1,10 +1,10 @@
 <script>
   import Select from 'svelte-select'
- export let selectedGame;
- export let games;
- export let customGame;
-
- let localSelect = selectedGame;
+  let {
+    selectedGame = $bindable(),
+    games,
+    customGame = $bindable()
+  } = $props();
 
 </script>
 
@@ -12,12 +12,13 @@
   <div class="select is-danger">
     <Select 
       items={games} 
-      value={localSelect} 
-      optionIdentifier="name"
-      labelIdentifier="name"
-      isClearable={false}
+      value={selectedGame}
+      valueMode="id"
+      itemId="name"
+      label="name"
+      clearable={false}
       containerStyles="width: 20rem;"
-      on:select="{(e) => selectedGame = e.detail.name}"
+      onselect={(selection) => selectedGame = selection.name}
     />
 <!-- When "custom" is selected from the games list, this additional input field appears-->
     {#if selectedGame === 'Custom'}

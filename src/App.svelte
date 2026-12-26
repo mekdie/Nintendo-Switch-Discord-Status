@@ -14,12 +14,12 @@
   games.unshift(custom);
   games.unshift(home);
 
-  let selectedGame = home.name;
-  let statusMessage = '';
-  let customGameName = '';
-  let clicks = 0;
+  let selectedGame = $state(home.name);
+  let statusMessage = $state('');
+  let customGameName = $state('');
+  let clicks = $state(0);
 
-  let showAbout = false;
+  let showAbout = $state(false);
 
 </script>
 
@@ -57,7 +57,7 @@
             class="button is-danger" 
             type="button"
             value="Submit"
-            on:click="{() => ipcRenderer.send('game', selectedGame, statusMessage, customGameName)}"
+            onclick={() => ipcRenderer.send('game', selectedGame, statusMessage, customGameName)}
           >
         </form>
 
@@ -65,21 +65,21 @@
       <button 
         class="button is-warning" 
         id="idle"
-        on:click="{() => {
+        onclick={() => {
           clicks++;
           ipcRenderer.send("idle", clicks);
-        }}"
+        }}
       > 
         Idle 
       </button>
       <div class=bigSpacer></div>
-      <a 
-        id=about 
-        style="color:gray;"
-        on:click="{() => showAbout = !showAbout}"
+      <button
+        class="aboutButton"
+        type="button"
+        onclick={() => showAbout = !showAbout}
       > 
         About 
-      </a>
+      </button>
   </div>
 
 </main>
@@ -115,6 +115,15 @@
 
 .bigSpacer {
     margin-top: 25px;
+}
+
+.aboutButton {
+  color: gray;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
 }
 
 </style>

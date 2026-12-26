@@ -1,13 +1,13 @@
 <script>
   const version = window.require('../package.json').version;
-  export let show;
+  let { show = $bindable() } = $props();
 </script>
 
 <main>
   <div class=aboutHeader>
     <h1 class=left> About </h1>
     <button 
-      on:click="{() => show = false}"
+      onclick={() => show = false}
       class="closeButton"
     >
       X
